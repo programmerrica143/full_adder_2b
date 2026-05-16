@@ -1,0 +1,12 @@
+module full_adder_2b(b,A,B);
+	// ports
+	input [1:0] A;
+	input [1:0] B;
+	output [2:0] b;
+	
+	// half-adder instance
+	
+	// full-adder instance
+	
+endmodule
+	

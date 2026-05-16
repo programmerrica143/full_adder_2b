@@ -1,0 +1,27 @@
+module tb_full_adder_4b;
+    // tb signals
+    reg  [3:0] A;
+    reg  [3:0] B;
+    wire [4:0] S;
+    
+    // full adder 4b instance
+    full_adder_4b dut(
+        .S(S),
+        .A(A),
+        .B(B)
+    );
+    
+    // apply stimuli
+    initial begin
+        A = 4'd0; B = 4'd0;
+        repeat(16) begin        // 16 values of A: 0-15
+            B = 4'd0;
+            repeat(16) begin    // 16 values of B: 0-15
+                #1;
+                B = B + 4'd1;
+            end
+            A = A + 4'd1;
+        end
+    end
+
+endmodule
